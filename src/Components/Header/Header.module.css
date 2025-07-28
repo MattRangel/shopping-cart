@@ -1,0 +1,19 @@
+.header {
+  background-color: lightblue;
+}
+
+.link {
+  padding: 0 2rem;
+  height: 4rem;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: min-content;
+  text-decoration: none;
+  color: black;
+  background-color: inherit;
+}
+
+.link:active {
+  filter: brightness(0.8);
+}
