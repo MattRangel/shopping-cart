@@ -1,14 +1,14 @@
 import styles from "./NavBar.module.css";
 import { Link } from "react-router-dom";
 
-function NavBar() {
+function NavBar({ cartSize }) {
   return (
     <div className={styles.bar}>
       <Link to="/" className={styles.link}>
         Home
       </Link>
       <Link to="/cart" className={styles.link}>
-        Cart
+        Cart ({cartSize})
       </Link>
     </div>
   );

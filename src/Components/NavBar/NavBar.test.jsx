@@ -24,3 +24,15 @@ describe("Navigation links", () => {
     expect(screen.getByText(/Cart/i)).toHaveAttribute("href", "/cart");
   });
 });
+
+describe("Cart size", () => {
+  it("displays given cart size on cart tab", () => {
+    render(
+      <MemoryRouter>
+        <NavBar cartSize={4} />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText(/Cart/i)).toHaveTextContent(4);
+  });
+});
