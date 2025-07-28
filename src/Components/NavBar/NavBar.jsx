@@ -1,9 +1,9 @@
-import styles from "./Header.module.css";
+import styles from "./NavBar.module.css";
 import { Link } from "react-router-dom";
 
-function Header() {
+function NavBar() {
   return (
-    <div className={styles.header}>
+    <div className={styles.bar}>
       <Link to="/" className={styles.link}>
         Home
       </Link>
@@ -14,4 +14,4 @@ function Header() {
   );
 }
 
-export default Header;
+export default NavBar;

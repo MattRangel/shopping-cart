@@ -1,10 +1,10 @@
 import { Outlet } from "react-router-dom";
-import Header from "./Components/Header/Header.jsx";
+import NavBar from "./Components/NavBar/NavBar.jsx";
 
 function AppLayout() {
   return (
     <>
-      <Header />
+      <NavBar />
       <Outlet />
     </>
   );

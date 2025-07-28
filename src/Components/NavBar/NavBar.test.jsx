@@ -1,25 +1,25 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import Header from "./Header.jsx";
+import NavBar from "./NavBar.jsx";
 
 describe("Navigation links", () => {
-  const renderHeader = () => {
+  const renderNavBar = () => {
     render(
       <MemoryRouter>
-        <Header />
+        <NavBar />
       </MemoryRouter>,
     );
   };
 
   it("has home link", () => {
-    renderHeader();
+    renderNavBar();
 
     expect(screen.getByText(/Home/i)).toHaveAttribute("href", "/");
   });
 
   it("has cart link", () => {
-    renderHeader();
+    renderNavBar();
 
     expect(screen.getByText(/Cart/i)).toHaveAttribute("href", "/cart");
   });
