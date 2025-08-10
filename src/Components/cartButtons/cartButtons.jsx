@@ -3,5 +3,16 @@ export default function createCartActions(cartAPI) {
     Add: ({ productID }) => (
       <button onClick={() => cartAPI.add(productID)}>Add to Cart</button>
     ),
+
+    QuantityAdjust: ({ productID }) => (
+      <label>
+        Quantity:{" "}
+        <input
+          type="number"
+          value={cartAPI.quantityOf(productID)}
+          onChange={(e) => cartAPI.setQuantity(productID, +e.target.value)}
+        />
+      </label>
+    ),
   };
 }
