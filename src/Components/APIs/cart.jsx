@@ -3,12 +3,10 @@ export default function createCartAPI(cart, setCart) {
     add: (id, quantity = 1) => {
       setCart((cart) => {
         const index = cart.findIndex((item) => item.id === id);
-        return index >= 0
-          ? cart.toSpliced(index, 1, {
-              id,
-              quantity: quantity + cart[index].quantity,
-            })
-          : [...cart, { id, quantity }];
+        return cart.toSpliced(index < 0 ? cart.length : index, 1, {
+          id,
+          quantity: (cart[index]?.quantity || 0) + quantity,
+        });
       });
     },
     size: cart.reduce((acc, item) => acc + item.quantity, 0),
