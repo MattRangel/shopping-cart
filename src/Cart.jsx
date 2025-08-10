@@ -20,7 +20,7 @@ function Cart() {
       <h1>Your Cart:</h1>
       <ProductDisplay
         products={products}
-        buttons={[cartButtons.QuantityAdjust]}
+        buttons={[cartButtons.QuantityAdjust, cartButtons.Remove]}
       />
     </>
   );
