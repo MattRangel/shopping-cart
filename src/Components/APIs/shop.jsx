@@ -13,5 +13,5 @@ export function getProductsOf(category) {
 }
 
 export function getProduct(id) {
-  return fetchJson(`${linkRoot}/products/${id}`);
+  return fetchJson(`${linkRoot}/${id}`);
 }
