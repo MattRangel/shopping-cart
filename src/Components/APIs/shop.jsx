@@ -8,7 +8,7 @@ export function getCategories() {
   return fetchJson(`${linkRoot}/categories`);
 }
 
-export function getProducts(category) {
+export function getProductsOf(category) {
   return fetchJson(`${linkRoot}/category/${category}`);
 }
 

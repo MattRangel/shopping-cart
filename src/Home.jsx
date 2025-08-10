@@ -18,7 +18,7 @@ function Home() {
 
   useEffect(() => {
     selectedCategory &&
-      shop.getProducts(selectedCategory).then(setDisplayedProducts);
+      shop.getProductsOf(selectedCategory).then(setDisplayedProducts);
   }, [selectedCategory]);
 
   return (
