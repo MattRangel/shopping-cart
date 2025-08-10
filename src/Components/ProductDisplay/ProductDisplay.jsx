@@ -1,23 +1,27 @@
 import styles from "./ProductDisplay.module.css";
 
-function ProductDisplay({ products = [], grid }) {
+function ProductDisplay({ products = [], grid, buttons = [] }) {
   return (
     <div className={styles[grid ? "grid" : "list"]}>
       {products.map((product) => (
-        <Product product={product} key={product.id} />
+        <ProductCard product={product} key={product.id}>
+          {buttons.map((Button, index) => (
+            <Button productID={product.id} key={index} />
+          ))}
+        </ProductCard>
       ))}
     </div>
   );
 }
 
-function Product({ product: { title, price, image, rating, id }, Actions }) {
+function ProductCard({ product: { title, price, image, rating }, children }) {
   return (
     <article>
       <h3>{title}</h3>
       <span>Rated - {rating.rate}/10</span>
       <img src={image} alt="" />
       <span>${price}</span>
-      {Actions && <Actions id={id} />}
+      {children}
     </article>
   );
 }
