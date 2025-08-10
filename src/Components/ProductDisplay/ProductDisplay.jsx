@@ -17,10 +17,10 @@ function ProductDisplay({ products = [], grid, buttons = [] }) {
 function ProductCard({ product: { title, price, image, rating }, children }) {
   return (
     <article>
-      <h3>{title}</h3>
+      <h3>{title.length > 40 ? title.slice(0, 40) + "..." : title}</h3>
       <span>Rated - {rating.rate}/10</span>
       <img src={image} alt="" />
-      <span>${price}</span>
+      <span className={styles.price}>${price}</span>
       {children}
     </article>
   );

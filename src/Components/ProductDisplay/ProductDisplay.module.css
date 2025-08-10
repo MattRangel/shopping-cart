@@ -1,0 +1,48 @@
+article {
+  background-color: lightgrey;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  display: flex;
+}
+
+.price {
+  font-weight: bold;
+}
+
+img {
+  display: block;
+  object-fit: contain;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, 15rem);
+  gap: 1rem;
+  & h3 {
+    margin-top: 0;
+  }
+  & article {
+    flex-direction: column;
+  }
+  & img {
+    height: 4rem;
+    flex: auto;
+    margin: 1rem 0;
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  width: fit-content;
+  & article {
+    gap: 1rem;
+    align-items: center;
+  }
+  & img {
+    height: 3rem;
+    order: -1;
+  }
+}
