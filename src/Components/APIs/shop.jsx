@@ -8,6 +8,10 @@ export function getCategories() {
   return fetchJson(`${linkRoot}/categories`);
 }
 
+export function getProducts(IDList) {
+  return Promise.all(IDList.map((id) => getProduct(id)));
+}
+
 export function getProductsOf(category) {
   return fetchJson(`${linkRoot}/category/${category}`);
 }
