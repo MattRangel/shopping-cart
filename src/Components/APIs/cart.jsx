@@ -12,5 +12,6 @@ export default function createCartAPI(cart, setCart) {
       });
     },
     size: cart.reduce((acc, item) => acc + item.quantity, 0),
+    cart: cart,
   };
 }
