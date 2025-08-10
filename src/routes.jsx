@@ -1,10 +1,10 @@
-import AppLayout from "./AppLayout.jsx";
+import App from "./App.jsx";
 import Home from "./Home.jsx";
 import Cart from "./Cart.jsx";
 
 const routes = [
   {
-    element: <AppLayout />,
+    element: <App />,
     children: [
       {
         index: true,
