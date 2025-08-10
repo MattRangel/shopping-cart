@@ -10,6 +10,11 @@ function Cart() {
   const cartAPI = useOutletContext();
   const cartButtons = createCartButtons(cartAPI);
 
+  const totalPrice = products.reduce(
+    (acc, product) => cartAPI.quantityOf(product.id) * product.price + acc,
+    0,
+  );
+
   useEffect(() => {
     const productIDs = cartAPI.cart.map((item) => item.id);
     shop.getProducts(productIDs).then(setProducts);
@@ -22,6 +27,7 @@ function Cart() {
         products={products}
         buttons={[cartButtons.QuantityAdjust, cartButtons.Remove]}
       />
+      <p>Total: ${totalPrice}</p>
     </>
   );
 }
