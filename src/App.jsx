@@ -9,7 +9,7 @@ function AppLayout() {
 
   return (
     <>
-      <NavBar cartSize={cart.length} />
+      <NavBar cartSize={cartAPI.size} />
       <Outlet context={cartAPI} />
     </>
   );
