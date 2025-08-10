@@ -14,5 +14,9 @@ export default function createCartActions(cartAPI) {
         />
       </label>
     ),
+
+    Remove: ({ productID }) => (
+      <button onClick={() => cartAPI.remove(productID)}>Remove</button>
+    ),
   };
 }

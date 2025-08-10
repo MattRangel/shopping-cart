@@ -10,6 +10,13 @@ export default function createCartAPI(cart, setCart) {
       });
     },
 
+    remove: (id) => {
+      setCart((cart) => {
+        const index = cart.findIndex((item) => item.id === id);
+        return cart.toSpliced(index < 0 ? cart.length : index, 1);
+      });
+    },
+
     setQuantity: (id, quantity) => {
       setCart((cart) => {
         const index = cart.findIndex((item) => item.id === id);
