@@ -10,12 +10,12 @@ describe("category selector", () => {
 
   const shopMock = vi.hoisted(() => ({
     getCategories: vi.fn(),
-    getProducts: vi.fn(),
+    getProductsOf: vi.fn(),
   }));
 
   vi.mock("./Components/APIs/shop.jsx", () => ({
     getCategories: shopMock.getCategories,
-    getProducts: shopMock.getProducts,
+    getProductsOf: shopMock.getProductsOf,
   }));
 
   it("sets select options from shop API", async () => {
@@ -29,10 +29,10 @@ describe("category selector", () => {
     expect(options.map((obj) => obj.value)).toEqual(["", ...mockCategories]);
   });
 
-  it("calls shop API function getProducts with category name on change", async () => {
+  it("calls shop API function getProductsOf with category name on change", async () => {
     const mockCategories = ["Category 1", "Category 2"];
     shopMock.getCategories.mockReturnValue(Promise.resolve(mockCategories));
-    shopMock.getProducts.mockReturnValue(Promise.resolve([]));
+    shopMock.getProductsOf.mockReturnValue(Promise.resolve([]));
     const user = userEvent.setup();
     render(<Home />);
 
@@ -40,7 +40,7 @@ describe("category selector", () => {
 
     await user.selectOptions(select, mockCategories[1]);
 
-    expect(shopMock.getProducts).toHaveBeenCalledExactlyOnceWith(
+    expect(shopMock.getProductsOf).toHaveBeenCalledExactlyOnceWith(
       mockCategories[1],
     );
   });
