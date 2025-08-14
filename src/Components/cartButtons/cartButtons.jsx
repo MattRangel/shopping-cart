@@ -10,6 +10,7 @@ export default function createCartActions(cartAPI) {
         <input
           type="number"
           value={cartAPI.quantityOf(productID)}
+          min="1"
           onChange={(e) => cartAPI.setQuantity(productID, +e.target.value)}
         />
       </label>
