@@ -1,27 +1,24 @@
 export default function createCartAPI(cart, setCart) {
   return {
     add: (id, quantity = 1) => {
-      setCart((cart) => {
-        const index = cart.findIndex((item) => item.id === id);
-        return cart.toSpliced(index < 0 ? cart.length : index, 1, {
-          id,
-          quantity: (cart[index]?.quantity || 0) + quantity,
-        });
+      const index = cart.findIndex((item) => item.id === id);
+      const newCart = cart.toSpliced(index < 0 ? cart.length : index, 1, {
+        id,
+        quantity: (cart[index]?.quantity || 0) + quantity,
       });
+      setCart(newCart);
     },
 
     remove: (id) => {
-      setCart((cart) => {
-        const index = cart.findIndex((item) => item.id === id);
-        return cart.toSpliced(index < 0 ? cart.length : index, 1);
-      });
+      const index = cart.findIndex((item) => item.id === id);
+      const newCart = cart.toSpliced(index < 0 ? cart.length : index, 1);
+      setCart(newCart);
     },
 
     setQuantity: (id, quantity) => {
-      setCart((cart) => {
-        const index = cart.findIndex((item) => item.id === id);
-        return cart.toSpliced(index, 1, { id, quantity });
-      });
+      const index = cart.findIndex((item) => item.id === id);
+      const newCart = cart.toSpliced(index, 1, { id, quantity });
+      setCart(newCart);
     },
 
     size: cart.reduce((acc, item) => acc + item.quantity, 0),
