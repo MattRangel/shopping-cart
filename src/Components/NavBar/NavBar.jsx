@@ -10,6 +10,7 @@ function NavBar({ cartSize }) {
       <Link to="/cart" className={styles.link}>
         Cart ({cartSize})
       </Link>
+      <span>Super Store</span>
     </div>
   );
 }

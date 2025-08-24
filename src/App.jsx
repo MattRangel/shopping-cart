@@ -1,3 +1,4 @@
+import styles from "./App.module.css";
 import { useState } from "react";
 import { Outlet } from "react-router-dom";
 import NavBar from "./Components/NavBar/NavBar.jsx";
@@ -10,7 +11,9 @@ function AppLayout() {
   return (
     <>
       <NavBar cartSize={cartAPI.size} />
-      <Outlet context={cartAPI} />
+      <div className={styles.content}>
+        <Outlet context={cartAPI} />
+      </div>
     </>
   );
 }

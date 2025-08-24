@@ -1,0 +1,20 @@
+@font-face {
+  font-family: "Hikasami";
+  src: url("./fonts/Hikasami/Hikasami-Regular.otf");
+}
+
+@font-face {
+  font-family: "Hikasami";
+  src: url("./fonts/Hikasami/Hikasami-SemiBold.otf");
+  font-weight: 900;
+}
+
+html,
+body {
+  margin: 0;
+  font-family: "Hikasami";
+}
+
+.content {
+  margin: 0 1rem;
+}

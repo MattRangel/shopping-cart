@@ -1,33 +1,49 @@
-article {
-  background-color: lightgrey;
-  border-radius: 0.5rem;
-  padding: 1rem;
-  display: flex;
-}
-
 .price {
   font-weight: bold;
 }
 
-img {
-  display: block;
-  object-fit: contain;
+.grid,
+.list {
+  margin: 1rem 0;
+
+  & article {
+    background-color: lightgrey;
+    border-radius: 0.4rem;
+    padding: 1rem;
+    display: flex;
+    gap: 1rem;
+  }
+
+  & article > img {
+    display: block;
+    object-fit: contain;
+  }
+
+  & span {
+    text-align: right;
+  }
+
+  & .actions {
+    display: contents;
+  }
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, 15rem);
   gap: 1rem;
+
   & h3 {
-    margin-top: 0;
+    margin: 0;
   }
+
   & article {
     flex-direction: column;
   }
-  & img {
+
+  & article > img {
     height: 4rem;
     flex: auto;
-    margin: 1rem 0;
   }
 }
 
@@ -37,12 +53,17 @@ img {
   gap: 0.5rem;
   font-size: 0.8rem;
   width: fit-content;
+
   & article {
-    gap: 1rem;
     align-items: center;
   }
-  & img {
+
+  & article > img {
     height: 3rem;
     order: -1;
+  }
+
+  & .divider {
+    margin-left: auto;
   }
 }

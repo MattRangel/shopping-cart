@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useOutletContext } from "react-router-dom";
 import * as shop from "./Components/APIs/shop.jsx";
 import ProductDisplay from "./Components/ProductDisplay/ProductDisplay.jsx";
+import ListItemSelector from "./Components/ListItemSelector/ListItemSelector.jsx";
 import createCartButtons from "./Components/cartButtons/cartButtons.jsx";
 
 function Home() {
@@ -23,21 +24,13 @@ function Home() {
 
   return (
     <>
-      <h1>Welcome to the store!</h1>
-      <label>
-        Category:{" "}
-        <select
-          onChange={(e) => setSelectedCategory(e.target.value)}
-          defaultValue=""
-        >
-          <option value="">--Choose a Category!--</option>
-          {categories.map((name) => (
-            <option value={name} key={name}>
-              {name}
-            </option>
-          ))}
-        </select>
-      </label>
+      <h1>Welcome to Super Store!</h1>
+      <ListItemSelector
+        label="Category: "
+        placeholderOption="--Chooose a Category!--"
+        options={categories}
+        onChange={setSelectedCategory}
+      />
       {selectedCategory && (
         <ProductDisplay
           grid

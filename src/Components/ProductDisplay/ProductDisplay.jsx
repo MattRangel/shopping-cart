@@ -6,7 +6,11 @@ function ProductDisplay({ products = [], grid, buttons = [] }) {
       {products.map((product) => (
         <ProductCard product={product} key={product.id}>
           {buttons.map((Button, index) => (
-            <Button productID={product.id} key={index} />
+            <Button
+              className={styles.action}
+              productID={product.id}
+              key={index}
+            />
           ))}
         </ProductCard>
       ))}
@@ -21,6 +25,7 @@ function ProductCard({ product: { title, price, image, rating }, children }) {
       <span>Rated - {rating.rate}/10</span>
       <img src={image} alt="" />
       <span className={styles.price}>${price}</span>
+      <div className={styles.divider}></div>
       {children}
     </article>
   );

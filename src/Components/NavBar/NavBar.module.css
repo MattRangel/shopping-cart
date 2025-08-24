@@ -1,15 +1,20 @@
 .bar {
+  display: flex;
+  align-items: center;
   background-color: lightblue;
+  height: 3rem;
 }
 
 .link {
   padding: 0 2rem;
-  height: 4rem;
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  width: fit-content;
   text-decoration: none;
+  height: 100%;
+}
+
+.link {
   color: black;
   background-color: inherit;
 }
@@ -20,4 +25,10 @@
 
 .link:active {
   filter: brightness(0.8);
+}
+
+.bar > span {
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin: 0 2rem 0 auto;
 }
